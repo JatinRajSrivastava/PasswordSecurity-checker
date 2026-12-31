@@ -22,4 +22,10 @@ function checkPassword(password) {
   };
 }
 
-console.log(checkPassword("MyRandomPassword123!"));
+// Check again every time the user types
+const input = document.getElementById('password');
+input.addEventListener('input', () => {
+  const r = checkPassword(input.value);
+  const missing = r.failedRules && r.failedRules.length ? ' (missing: ' + r.failedRules.join(', ') + ')' : '';
+  document.getElementById('result').textContent = input.value ? r.status + missing : '';
+});
